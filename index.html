@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0">
+<title>Mensagens Shopee Pro</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#080808;--bg2:#111111;--bg3:#1A1A1A;--bg4:#222222;
+  --txt:#F0EBE3;--txt2:#9A8C7E;--txt3:#4A4038;
+  --or:#EE4D2D;--or2:#FF6B35;
+  --blue:#3B82F6;--blue2:#93C5FD;
+  --red:#EF4444;--red2:#FCA5A5;
+  --yel:#D97706;--yel2:#FCD34D;
+  --grn:#16A34A;--grn2:#6EE7B7;
+  --pur:#7C3AED;--pur2:#C4B5FD;
+  --pin:#DB2777;--pin2:#F9A8D4;
+  --cyn:#0891B2;--cyn2:#67E8F9;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--txt);overflow-x:hidden;min-height:100vh}
+
+.top{background:linear-gradient(135deg,#0D0806,#1C1008,#0D0806);border-bottom:1px solid rgba(238,77,45,0.12);padding:14px 15px 0;position:sticky;top:0;z-index:60}
+.top-row{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.top-icon{width:36px;height:36px;background:linear-gradient(135deg,var(--or),var(--or2));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 4px 14px rgba(238,77,45,0.4);flex-shrink:0}
+.top-title{font-size:17px;font-weight:900;color:var(--txt)}
+.top-sub{font-size:10px;color:var(--txt3);margin-top:1px}
+.top-count{margin-left:auto;background:rgba(238,77,45,0.1);border:1px solid rgba(238,77,45,0.2);color:var(--or2);font-size:10px;font-weight:800;padding:4px 11px;border-radius:20px;flex-shrink:0}
+
+.cats{display:flex;overflow-x:auto;scrollbar-width:none;gap:0;border-bottom:1px solid rgba(255,255,255,0.04)}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex-shrink:0;padding:10px 12px 9px;text-align:center;font-size:9.5px;font-weight:700;color:var(--txt3);cursor:pointer;border-bottom:2px solid transparent;transition:all .18s;letter-spacing:.4px;font-family:'Outfit',sans-serif;background:none;border-top:none;border-left:none;border-right:none;white-space:nowrap}
+.cat-icon{display:block;font-size:18px;margin-bottom:2px}
+
+.cat.on-0{color:var(--blue2);border-bottom-color:var(--blue)}
+.cat.on-1{color:var(--red2);border-bottom-color:var(--red)}
+.cat.on-2{color:var(--yel2);border-bottom-color:var(--yel)}
+.cat.on-3{color:var(--grn2);border-bottom-color:var(--grn)}
+.cat.on-4{color:var(--pur2);border-bottom-color:var(--pur)}
+.cat.on-5{color:var(--pin2);border-bottom-color:var(--pin)}
+.cat.on-6{color:var(--cyn2);border-bottom-color:var(--cyn)}
+
+.cat-header{padding:12px 15px 6px;display:flex;align-items:center;gap:9px}
+.cat-pill{font-size:10px;font-weight:800;padding:4px 13px;border-radius:20px;letter-spacing:.4px;flex-shrink:0}
+.pill-0{background:rgba(59,130,246,.12);border:1px solid rgba(59,130,246,.25);color:var(--blue2)}
+.pill-1{background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.25);color:var(--red2)}
+.pill-2{background:rgba(217,119,6,.12);border:1px solid rgba(217,119,6,.25);color:var(--yel2)}
+.pill-3{background:rgba(22,163,74,.12);border:1px solid rgba(22,163,74,.25);color:var(--grn2)}
+.pill-4{background:rgba(124,58,237,.12);border:1px solid rgba(124,58,237,.25);color:var(--pur2)}
+.pill-5{background:rgba(219,39,119,.12);border:1px solid rgba(219,39,119,.25);color:var(--pin2)}
+.pill-6{background:rgba(8,145,178,.12);border:1px solid rgba(8,145,178,.25);color:var(--cyn2)}
+.cat-desc{font-size:11px;color:var(--txt3);font-weight:500}
+
+.list{padding:0 13px 110px;display:flex;flex-direction:column;gap:9px}
+
+.mcard{background:var(--bg2);border:1px solid rgba(255,255,255,0.05);border-radius:16px;overflow:hidden;transition:transform .1s}
+.mcard:active{transform:scale(0.975)}
+.acc{height:2.5px}
+.acc-0{background:linear-gradient(90deg,#1D4ED8,#3B82F6,#93C5FD)}
+.acc-1{background:linear-gradient(90deg,#991B1B,#EF4444,#FCA5A5)}
+.acc-2{background:linear-gradient(90deg,#78350F,#D97706,#FCD34D)}
+.acc-3{background:linear-gradient(90deg,#14532D,#16A34A,#6EE7B7)}
+.acc-4{background:linear-gradient(90deg,#4C1D95,#7C3AED,#C4B5FD)}
+.acc-5{background:linear-gradient(90deg,#831843,#DB2777,#F9A8D4)}
+.acc-6{background:linear-gradient(90deg,#164E63,#0891B2,#67E8F9)}
+
+.mcard-body{padding:13px 13px 11px}
+.mcard-top{display:flex;align-items:center;gap:7px;margin-bottom:9px}
+.mcard-emoji{font-size:19px;line-height:1;flex-shrink:0}
+.mcard-label{font-size:11.5px;font-weight:800;letter-spacing:.2px}
+.lbl-0{color:var(--blue2)}.lbl-1{color:var(--red2)}.lbl-2{color:var(--yel2)}
+.lbl-3{color:var(--grn2)}.lbl-4{color:var(--pur2)}.lbl-5{color:var(--pin2)}.lbl-6{color:var(--cyn2)}
+.mcard-badge{margin-left:auto;font-size:9px;font-weight:700;padding:2px 8px;border-radius:9px;flex-shrink:0}
+.bdg-0{background:rgba(59,130,246,.1);color:var(--blue2)}
+.bdg-1{background:rgba(239,68,68,.1);color:var(--red2)}
+.bdg-2{background:rgba(217,119,6,.1);color:var(--yel2)}
+.bdg-3{background:rgba(22,163,74,.1);color:var(--grn2)}
+.bdg-4{background:rgba(124,58,237,.1);color:var(--pur2)}
+.bdg-5{background:rgba(219,39,119,.1);color:var(--pin2)}
+.bdg-6{background:rgba(8,145,178,.1);color:var(--cyn2)}
+
+.mcard-text{font-size:12.5px;font-weight:500;color:var(--txt2);line-height:1.65;white-space:pre-wrap;margin-bottom:11px;background:var(--bg3);border-radius:10px;padding:12px 13px;border:1px solid rgba(255,255,255,0.03)}
+.mcard-footer{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mcard-tip{font-size:9.5px;color:var(--txt3);font-weight:500;flex:1;line-height:1.4}
+.copy-btn{border:none;border-radius:9px;padding:9px 16px;font-size:11px;font-weight:800;cursor:pointer;font-family:'Outfit',sans-serif;transition:all .15s;flex-shrink:0}
+.cb-0{background:rgba(59,130,246,.12);color:var(--blue2)}
+.cb-1{background:rgba(239,68,68,.12);color:var(--red2)}
+.cb-2{background:rgba(217,119,6,.12);color:var(--yel2)}
+.cb-3{background:rgba(22,163,74,.12);color:var(--grn2)}
+.cb-4{background:rgba(124,58,237,.12);color:var(--pur2)}
+.cb-5{background:rgba(219,39,119,.12);color:var(--pin2)}
+.cb-6{background:rgba(8,145,178,.12);color:var(--cyn2)}
+.done{background:rgba(22,163,74,.18) !important;color:var(--grn2) !important}
+
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(12px);background:var(--bg3);border:1px solid rgba(110,231,183,.3);color:var(--grn2);font-size:13px;font-weight:700;padding:11px 22px;border-radius:20px;z-index:999;opacity:0;transition:all .28s;pointer-events:none;white-space:nowrap;box-shadow:0 8px 28px rgba(0,0,0,.5)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="top-row">
+    <div class="top-icon">💬</div>
+    <div>
+      <div class="top-title">Mensagens Ultra Pro</div>
+      <div class="top-sub">Toque em Copiar → Cole no WhatsApp → Substitua [Nome]</div>
+    </div>
+    <div class="top-count" id="cnt">0 msgs</div>
+  </div>
+  <div class="cats" id="catbar"></div>
+</div>
+<div class="cat-header" id="catheader"></div>
+<div class="list" id="list"></div>
+<div class="toast" id="toast">✅ Copiado! Cole no WhatsApp</div>
+
+<script>
+var CATS = [
+  {icon:'🤝',label:'Abordagem',color:0},
+  {icon:'🚨',label:'Golpe',color:1},
+  {icon:'❓',label:'Dúvida',color:2},
+  {icon:'⭐',label:'Fidelizar',color:3},
+  {icon:'🔥',label:'Oferta',color:4},
+  {icon:'💔',label:'Objeção',color:5},
+  {icon:'🧠',label:'Gatilhos',color:6}
+];
+
+var PILLABEL = [
+  '🤝 Abordagem Inicial','🚨 Cliente Desconfiado','❓ Dúvidas Frequentes',
+  '⭐ Fidelização','🔥 Promoções','💔 Superar Objeções','🧠 Gatilhos Mentais'
+];
+var PILLDESC = [
+  'Primeiro contato e reativação de clientes',
+  'Transmita credibilidade e segurança total',
+  'Responda com clareza e gere confiança',
+  'Transforme compradores em fãs da sua loja',
+  'Mensagens que vendem na hora',
+  'Quebre qualquer resistência com elegância',
+  'Persuasão ética e psicologia de vendas'
+];
+
+var DATA = [
+  // ── 0 ABORDAGEM ──
+  [
+    {emoji:'👋',label:'Primeiro Contato — Tom Leve',badge:'Alta abertura',tip:'Sem pressão — ideal para cold approach',
+    text:'Oi, [Nome]! 👋 Tudo bem?\n\nPassei rapidinho porque encontrei algo que acho que você vai gostar na Shopee!\n\nNão precisa comprar nada, só quero te mostrar. Posso? 😊'},
+
+    {emoji:'🎯',label:'Abordagem Direta e Confiante',badge:'Alta conversão',tip:'Para quem já conhece a Shopee',
+    text:'[Nome], direto ao ponto! 🎯\n\nEncontrei um produto com [X]% OFF que imagino que vai ser exatamente o que você procura.\n\n✅ Preço imbatível\n✅ Frete grátis\n✅ Avaliação acima de 4,8 estrelas\n\nPosso te mostrar? Leva só 30 segundos! 😄'},
+
+    {emoji:'💡',label:'Abordagem pela Dor',badge:'Muito eficaz',tip:'Conecte o produto a um problema real',
+    text:'[Nome], você já teve aquele problema de [problema comum do nicho]? 😅\n\nA maioria das pessoas nem sabe que existe uma solução simples e barata pra isso.\n\nEncontrei um produto na Shopee que resolve exatamente isso — com frete grátis e garantia total.\n\nQuer que eu te explique como funciona? 👆'},
+
+    {emoji:'🌅',label:'Abordagem Matinal Premium',badge:'Engajamento',tip:'Envie entre 8h e 10h da manhã',
+    text:'Bom dia, [Nome]! ☀️\n\nComeço de semana com novidade boa:\n\n🔥 Flash Sale Shopee hoje das 9h às 21h\n💰 Produtos com até 80% de desconto\n🚚 Frete grátis sem valor mínimo\n🎁 Cupom extra pra primeiros compradores\n\nSeparo as melhores ofertas pra você? Me fala o que você mais usa no dia a dia! 😊'},
+
+    {emoji:'💤',label:'Reativar Cliente Sumido',badge:'Reativação',tip:'Para clientes que não compram há 30+ dias',
+    text:'[Nome], tudo bem? Faz um tempinho que a gente não fala! 💛\n\nFiquei pensando em você quando vi essa promoção... acho que é o seu estilo!\n\n🎁 Cupom especial de R$[X] OFF só pra você\n⏰ Válido até [data]\n\nNão queria que você perdesse sem saber. Quer aproveitar? 😊'},
+
+    {emoji:'📲',label:'Abordagem por Indicação',badge:'Alta confiança',tip:'Quando um cliente te indicou',
+    text:'Oi, [Nome]! Tudo bem? 😊\n\n[Nome de quem indicou] me falou de você e disse que você curte [categoria de produto]!\n\nTrabalho com a Shopee e tenho ótimas ofertas nessa área — frete grátis, garantia e pagamento 100% seguro.\n\nPosso te mostrar o que temos? Prometo que vale a pena dar uma olhadinha! 🛍️'},
+
+    {emoji:'🕐',label:'Follow-up de Conversa Anterior',badge:'Retomada',tip:'Para quem demonstrou interesse mas não comprou',
+    text:'Oi, [Nome]! 👋\n\nPassei pra ver se você chegou a pensar naquele [produto] que conversamos...\n\nAinda está disponível com o mesmo desconto! E o estoque está acabando — ontem reduziu bastante. 📦\n\nSe quiser, posso finalizar pra você agora. O que acha? 😊'}
+  ],
+
+  // ── 1 GOLPE ──
+  [
+    {emoji:'🛡️',label:'Apresentação com Provas Reais',badge:'Essencial',tip:'Primeiro passo — apresente tudo de uma vez',
+    text:'[Nome], entendo demais sua preocupação — e fico até feliz que você desconfie! Isso mostra que você é esperto@. 🧠\n\nDeixa eu me apresentar direito:\n\n📍 Minha loja na Shopee: [link]\n⭐ [X]+ avaliações positivas\n📸 Instagram com clientes reais: [seu @]\n🪪 Perfil verificado há [X] meses\n\n🔐 Eu NUNCA peço:\n• Dados de cartão por aqui\n• Senha de qualquer app\n• PIX ou transferência fora da Shopee\n\nTodo pagamento é feito no app oficial. A Shopee guarda seu dinheiro até você confirmar que recebeu. Mais seguro que loja física! 😊'},
+
+    {emoji:'🏦',label:'Explicar o Sistema Anti-Fraude',badge:'Constrói confiança',tip:'Detalha como o dinheiro fica protegido',
+    text:'[Nome], posso te explicar exatamente como funciona o sistema da Shopee? É bem interessante! 🔒\n\n1️⃣ Você compra no app → dinheiro fica retido na Shopee\n2️⃣ Vendedor envia o produto com código de rastreio\n3️⃣ Você acompanha pelo app em tempo real\n4️⃣ Produto chegou e você aprovou → aí sim o vendedor recebe\n\n❌ Se não chegar: dinheiro 100% devolvido\n❌ Se vier errado: troca ou devolução grátis\n\nÉ a plataforma que te protege, não precisa confiar em mim — confie no sistema! 💪'},
+
+    {emoji:'🧪',label:'Propor Compra Teste Sem Risco',badge:'Quebra objeção',tip:'Sugira um produto barato como primeiro passo',
+    text:'[Nome], e se a gente começasse pequenininho só pra você ver como funciona? 😊\n\nCompra qualquer coisa de R$10, R$15 — só pra testar:\n\n✅ Você rastreia em tempo real no app\n✅ Chega em casa\n✅ Se não gostar por qualquer motivo: devolução 100% grátis\n✅ Reembolso em até 3 dias úteis\n\nZero risco pra você. Se gostar, aí a gente conversa sobre produtos maiores. Se não gostar, tudo bem também!\n\nO que acha de testar? 🤝'},
+
+    {emoji:'📸',label:'Oferecer Provas Visuais',badge:'Muito eficaz',tip:'Envie screenshots e vídeos reais',
+    text:'[Nome], palavras qualquer um fala, né? Eu prefiro mostrar! 😄\n\nPosso te enviar agora mesmo:\n\n📸 Print das minhas avaliações na Shopee (100% reais)\n🎥 Vídeo da minha loja no app\n💬 Prints de clientes que já receberam essa semana\n📦 Foto do produto real antes de enviar\n\nAssim você decide com informação de verdade, não só na minha palavra.\n\nMando tudo agora? 👆'},
+
+    {emoji:'🤝',label:'Comparar com Lojas Físicas',badge:'Analogia poderosa',tip:'Use referências que o cliente já conhece',
+    text:'[Nome], deixa eu colocar numa perspectiva diferente! 🤔\n\nQuando você compra numa loja física:\n❌ Não conhece o dono pessoalmente\n❌ Não sabe de onde veio o produto\n❌ Se der problema, depende da boa vontade deles\n\nQuando você compra pela Shopee comigo:\n✅ Meu perfil e histórico são públicos\n✅ Plataforma rastreia tudo\n✅ Se der problema, a Shopee te protege por lei\n\nNa prática, é MAIS seguro do que muita loja física! 😊 Faz sentido?'},
+
+    {emoji:'🙏',label:'Saída Elegante e Estratégica',badge:'Preserva relação',tip:'Se não se convencer — plante a semente',
+    text:'[Nome], respeito totalmente! 🙏\n\nSeria egoísmo meu querer que você comprasse sem se sentir segur@. Isso não é o que quero.\n\nFico à disposição se um dia quiser:\n💬 Tirar dúvidas sem compromisso\n📸 Ver provas e avaliações\n🛍️ Fazer uma compra teste pequenininha\n\nEu estarei aqui. Cuida-se e qualquer coisa pode me chamar! 💛\n\n[Seu nome] — Shopee ⭐'}
+  ],
+
+  // ── 2 DÚVIDA ──
+  [
+    {emoji:'📦',label:'Entrega — Resposta Completa',badge:'Muito perguntado',tip:'Prazo, rastreamento e garantia',
+    text:'[Nome], ótima pergunta! Vou te explicar tudo sobre entrega: 📦\n\n⏱️ Prazo médio: 7 a 15 dias úteis\n(muitas vezes chega antes!)\n\n🚚 Frete: GRÁTIS pra sua região\n\n📍 Rastreamento:\n• Código enviado por e-mail e no app\n• Atualiza em tempo real\n• Notificação a cada etapa\n\n🔐 Garantia:\nSe não chegar no prazo → Shopee devolve 100%\nSe vier diferente → troca ou reembolso total\n\nAlguma dúvida específica? 😊'},
+
+    {emoji:'💳',label:'Pagamento — Guia Completo',badge:'Esclarece tudo',tip:'Todas as formas e como é seguro',
+    text:'[Nome], sobre pagamento! 💳\n\nFormas aceitas na Shopee:\n\n⚡ PIX → desconto extra + aprovação imediata\n💳 Crédito → até 12x SEM juros\n💳 Débito → aprovação na hora\n📄 Boleto → vence em 3 dias úteis\n👛 Shopee Pay → cashback em toda compra\n\n🔐 Segurança TOTAL:\n• Pagamento SOMENTE no app/site oficial\n• Eu NUNCA recebo direto\n• Shopee segura o dinheiro até você receber\n• Criptografia bancária em todas transações\n\nSe alguém pedir PIX direto, é golpe! Comigo tudo é pelo app. ✅'},
+
+    {emoji:'🔄',label:'Troca e Devolução — Sem Burocracia',badge:'Gera segurança',tip:'Política completa e clara',
+    text:'[Nome], a Shopee tem uma das políticas de devolução mais generosas do mercado! 🔄\n\n📅 Prazo: 15 dias após receber\n📋 Motivo: QUALQUER um\n(não gostei, veio diferente, mudei de ideia, chegou danificado...)\n\n📦 Processo:\n1. Solicita no app com foto/vídeo\n2. Shopee aprova em até 24h\n3. Envio de volta com etiqueta grátis\n4. Reembolso em até 3 dias úteis\n\n💰 Dinheiro volta:\n• Crédito: estorno automático\n• PIX/Boleto: transferência bancária\n• Shopee Pay: créditos na carteira\n\nNão tem como perder! 😊'},
+
+    {emoji:'⭐',label:'Qualidade — Prova com Dados',badge:'Quebra resistência',tip:'Use números reais do produto',
+    text:'[Nome], entendo a dúvida! Comprar online sem ver é difícil. 😅\n\nMas olha os dados desse produto especificamente:\n\n⭐ [X.X]/5.0 de avaliação\n👥 [X.000]+ compradores só esse mês\n📸 [X]+ fotos reais de clientes (sem filtro)\n💬 [X]+ avaliações escritas detalhadas\n🏅 Vendedor Premium da Shopee\n\nE a proteção continua após a compra:\n🔄 Devolução grátis em 15 dias\n💰 Reembolso total se não gostar\n\nQuer que eu te mande as avaliações reais? 📲'},
+
+    {emoji:'🤔',label:'Cliente Indeciso — Fechamento',badge:'Fecha venda',tip:'Use quando o cliente está na dúvida final',
+    text:'[Nome], deixa eu te ajudar a pensar! 🤔\n\nPrós de comprar agora:\n✅ Preço com [X]% de desconto (promoção limitada)\n✅ Frete grátis garantido\n✅ Estoque ainda disponível\n✅ Proteção total da Shopee\n✅ Devolução grátis se não gostar\n\nRiscos de esperar:\n⚠️ Preço pode voltar ao normal\n⚠️ Estoque pode acabar\n⚠️ Promoção encerra [data]\n\nO que ainda te impede? Me fala que eu resolvo! 💪'},
+
+    {emoji:'📱',label:'Como Usar o App Shopee',badge:'Educar cliente',tip:'Para quem nunca usou a Shopee',
+    text:'[Nome], nunca comprou pela Shopee? Fica tranquil@, é muito simples! 📱\n\nComo fazer sua primeira compra:\n\n1️⃣ Baixa o app Shopee (grátis)\n2️⃣ Faz o cadastro com seu e-mail\n3️⃣ Me manda o link do produto que eu vou te ajudar\n4️⃣ Escolhe a forma de pagamento\n5️⃣ Confirma o endereço\n6️⃣ Pronto! Acompanha pelo app\n\nLeva menos de 5 minutos! E estou aqui do lado pra ajudar em cada passo. 😊\n\nQuer tentar agora? 🚀'}
+  ],
+
+  // ── 3 FIDELIZAR ──
+  [
+    {emoji:'🎉',label:'Pós-Compra Imediato — Encantamento',badge:'Essencial',tip:'Envie em até 1h após confirmar o pedido',
+    text:'[Nome], muito obrigada pela confiança! Isso significa muito pra mim! 🎉\n\nSeu pedido foi confirmado e já está sendo preparado! 📦\n\nEm breve você recebe o código de rastreamento. Pode me chamar a qualquer momento se tiver dúvida durante a entrega — estou aqui pra isso! 💛\n\nMal posso esperar pra saber o que você vai achar! 🛍️\n\n[Seu nome] ⭐'},
+
+    {emoji:'📦',label:'Follow-up Pós Entrega',badge:'Fideliza muito',tip:'Envie 1-2 dias após confirmar entrega',
+    text:'Oi, [Nome]! 😊\n\nO produto já chegou pra você? Estou super curiosa pra saber!\n\nSe puder me contar o que achou, fico muito feliz! E se quiser deixar uma avaliação no app da Shopee, me ajuda demais — e você ainda ganha cashback por isso! 🌟\n\nE olha: se tiver QUALQUER coisa errada — produto diferente, embalagem danificada, qualquer detalhe — me chama ANTES de qualquer coisa. Resolvo na hora, sem dor de cabeça! 💪'},
+
+    {emoji:'👑',label:'Tratamento VIP',badge:'Diferencial',tip:'Para seus melhores clientes — cria lealdade',
+    text:'[Nome], tenho algo especial que preciso te contar! 👑\n\nComo você é uma das minhas clientes mais especiais, decidi te dar acesso antecipado a uma promoção que só vou abrir pra todo mundo depois de amanhã:\n\n🛍️ [Produto]\n💰 [X]% OFF exclusivo\n🚚 Frete grátis garantido\n🎁 Brinde surpresa incluído\n⏰ Disponível pra você até [data]\n\nVocê merece esse mimo! 💛 Quer aproveitar antes de todo mundo?'},
+
+    {emoji:'🎂',label:'Aniversário — Alta Personalização',badge:'Afetivo',tip:'Guarda as datas e surpreenda — impacto enorme',
+    text:'[Nome]!!! Hoje é o SEU dia! 🎂🎊🥳\n\nFeliz aniversário! Que esse novo ano da sua vida seja repleto de saúde, alegria, conquistas e muito amor!\n\nNão ia deixar passar sem um presente especial:\n\n🎁 [X]% OFF em qualquer produto da minha loja\n🛍️ Válido somente HOJE\n✨ Sem valor mínimo\n\nSe presenteie! Você merece! 💛\n\nCom muito carinho,\n[Seu nome] 🛍️'},
+
+    {emoji:'🤝',label:'Programa de Indicação Premium',badge:'Cresce rede',tip:'Crie um sistema de indicação claro',
+    text:'[Nome], tenho uma parceria incrível pra te propor! 🤝\n\nVocê já me ajudou tanto comprando comigo... agora quero te ajudar também!\n\nComo funciona nossa parceria:\n\n👉 Você indica um amigo/familiar pra comprar comigo\n👉 Ele compra qualquer produto\n👉 VOCÊS DOIS ganham!\n\n🎁 Você recebe: R$[X] OFF ou [X]% na próxima compra\n🎁 Seu indicado recebe: R$[X] de desconto de boas-vindas\n\nQuanto mais indicar, mais você ganha! Tem alguém em mente? 😊'},
+
+    {emoji:'💌',label:'Check-in Mensal Afetivo',badge:'Mantém vínculo',tip:'1x por mês — mantém você viva na memória do cliente',
+    text:'Oi, [Nome]! Tudo bem por aí? ☀️\n\nPassei só pra dar um oi mesmo! 💛\n\nÉ muito bom ter clientes como você — que além de comprar, ainda me dão confiança e indicam pra outras pessoas.\n\nEssa semana chegaram novidades quentinhas que acho que você vai curtir!\n\nPosso te mostrar? Sem compromisso algum, só pra te atualizar! 🛍️'},
+
+    {emoji:'🏆',label:'Reconhecimento de Clientela Fiel',badge:'Gratidão',tip:'Para clientes com 3+ compras',
+    text:'[Nome], precisava te falar uma coisa! 🏆\n\nVocê está entre minhas clientes que mais compra comigo, e isso significa muito pra mim! Não é só uma venda — é uma relação de confiança que construímos juntas. 💛\n\nPor isso, quero te dar algo especial:\n\n🎁 [Benefício exclusivo — desconto, brinde, frete grátis vitalício...]\n\nÉ a minha forma de dizer: obrigada por confiar em mim. Você merece! ✨'}
+  ],
+
+  // ── 4 OFERTA ──
+  [
+    {emoji:'⚡',label:'Flash Sale — Urgência Máxima',badge:'Vende na hora',tip:'Use em dias de grande promoção',
+    text:'⚡ [Nome], FLASH SALE AGORA!\n\nSó nas próximas [X] horas na Shopee:\n\n🔥 Até 80% de desconto real\n🚚 Frete GRÁTIS em tudo\n💳 12x sem juros\n🎁 Cupom extra: [CODIGO] — R$[X] OFF\n📦 Estoque super limitado\n\n⏰ Termina às [horário] — sem prorrogação!\n\nVou te mandar os [X] produtos com maior desconto agora. Pode ser? 👇'},
+
+    {emoji:'🎁',label:'Lançamento Exclusivo',badge:'Exclusividade',tip:'Para apresentar novidades com impacto',
+    text:'[Nome], acabei de receber acesso antecipado a um lançamento! 🎁\n\nAinda não está disponível pra todo mundo, mas você é uma das primeiras a saber:\n\n✨ [Nome do produto]\n💡 [Principal diferencial]\n🌟 [Benefício 1]\n🌟 [Benefício 2]\n🌟 [Benefício 3]\n\n💰 Preço de lançamento: R$[X]\n(vai subir pra R$[Y] em [X] dias)\n\n🚚 Frete grátis pra primeiros compradores\n\nQuer garantir o seu antes de abrir pra todo mundo? 🔥'},
+
+    {emoji:'💸',label:'Cupom Surpresa Personalizado',badge:'Salva vendas paradas',tip:'Quando o cliente estava interessado mas sumiu',
+    text:'[Nome], consegui algo especial só pra você! 💸\n\nLembrei que você estava de olho em [produto/categoria] e negociei um cupom exclusivo:\n\n🎫 Desconto: R$[X] OFF ou [X]%\n📅 Válido até: [data]\n🔑 Código: [CUPOM]\n\nÉ basicamente dinheiro de presente! 🎁\n\nJá tem algo específico que estava querendo? Me fala que aplico o desconto e te mando o link direto com o preço final! 😊'},
+
+    {emoji:'📦',label:'Combo Irresistível',badge:'Aumenta ticket',tip:'Mostre economia real no combo vs separado',
+    text:'[Nome], calculei um combo que você precisa ver! 📦\n\nEm vez de comprar separado:\n\n❌ [Produto 1]: R$[X]\n❌ [Produto 2]: R$[X]\n❌ [Produto 3]: R$[X]\n❌ Total: R$[X] + frete\n\nNo kit completo:\n✅ Tudo junto: R$[Y]\n✅ Frete GRÁTIS\n✅ Você economiza: R$[Z] 💰\n\nÉ a mesma coisa pagando [X]% menos! Faz sentido ou prefere pegar só um? 😊'},
+
+    {emoji:'🏆',label:'Produto Mais Vendido com Prova Social',badge:'Prova social',tip:'Use números reais — aumenta conversão em 40%',
+    text:'[Nome], esse produto está bombando e precisava te contar! 🏆\n\n📊 Dados reais dessa semana:\n• [X.000]+ unidades vendidas\n• ⭐ [X.X]/5.0 de satisfação\n• [X]+ avaliações com foto\n• Estoque reabastecido [X] vezes este mês\n\n🛍️ [Nome do produto]\n💰 R$[X] com frete grátis\n\nQuando um produto vende esse tanto com essa avaliação, é porque entrega de verdade! 😄\n\nQuer as avaliações reais ou o link direto? 📲'},
+
+    {emoji:'🔚',label:'Últimas Unidades — Escassez Real',badge:'Urgência',tip:'Use com honestidade — só se for verdade',
+    text:'[Nome], preciso te avisar de um negócio urgente! ⚠️\n\nVerifiquei agora no sistema: restam apenas [X] unidades do [produto] com esse preço.\n\nDepois que esgotar:\n❌ Próximo lote já tem preço maior\n❌ Prazo de entrega vai aumentar\n❌ Sem garantia de disponibilidade\n\nR$[X] com frete grátis — último preço assim!\n\nQuer que eu reserve o seu agora? Me confirma e faço o pedido na hora! 🔒'}
+  ],
+
+  // ── 5 OBJEÇÃO ──
+  [
+    {emoji:'💰',label:'"Tá caro" — Reframe de Valor',badge:'Muito comum',tip:'Nunca dê desconto logo — mostre o valor primeiro',
+    text:'[Nome], entendo! O preço importa sim. 😊\n\nMas deixa eu colocar numa perspectiva diferente:\n\nR$[X] dividido por [vida útil do produto] = R$[Y] por dia.\n\nPor esse valor diário você tem:\n✅ [Benefício 1]\n✅ [Benefício 2]\n✅ [Benefício 3]\n✅ Garantia de [X] meses\n\nAlém disso, tem parcelamento em até 12x sem juros — fica R$[X] por mês.\n\nVale a pena quando a gente vê assim, né? 🤔'},
+
+    {emoji:'⏳',label:'"Vou Pensar" — Recuperação',badge:'Salva vendas',tip:'Cria urgência sem pressão excessiva',
+    text:'[Nome], claro! Pensar é sempre bom. 😊\n\nMas deixa eu te dar uma informação importante antes:\n\nEssa promoção específica é por tempo limitado.\n\n📊 Histórico desse produto:\n• Última vez que teve esse preço: [X] semanas atrás\n• Ficou indisponível por [X] dias depois\n• Voltou R$[X] mais caro\n\nNão quero te pressionar — só quero que você tome a decisão com todas as informações. 💛\n\nSe decidir hoje, garanto o preço e o frete grátis. Se quiser esperar, também tudo bem! O que pesa mais pra você?'},
+
+    {emoji:'🌐',label:'"Achei Mais Barato em Outro Lugar"',badge:'Concorrência',tip:'Valorize o diferencial — não entre em guerra de preço',
+    text:'[Nome], boa pesquisa! É sempre bom comparar. 😄\n\nMas antes de decidir só pelo preço, considera:\n\n🔍 Comparando:\n• Reputação do vendedor?\n• Avaliações verificadas?\n• Política de devolução?\n• Prazo de entrega?\n• Produto original garantido?\n\nComigo você tem:\n✅ [X]+ avaliações verificadas\n✅ Troca grátis em 15 dias\n✅ Produto 100% original\n✅ Suporte direto comigo\n\nÀs vezes o mais barato sai mais caro no final. 😊 Mas a decisão é sua — posso te mandar mais detalhes?'},
+
+    {emoji:'📵',label:'"Não Tenho Tempo Agora"',badge:'Desobstrução',tip:'Facilite ao máximo o próximo passo',
+    text:'[Nome], sem problema nenhum! Respeito demais seu tempo. 😊\n\nPra facilitar pra você:\n\n✅ Já separei tudo aqui\n✅ O link direto para o produto\n✅ O código do cupom aplicado\n✅ Resumo do que você ganha\n\nQuando tiver 2 minutinhos — literalmente 2 minutos — é só clicar e confirmar. Eu cuido do resto!\n\nPosso te mandar tudo organizado pra quando você tiver um tempinho? 📲'},
+
+    {emoji:'🏪',label:'"Prefiro Comprar em Loja Física"',badge:'Mudança de hábito',tip:'Para quem ainda tem resistência ao online',
+    text:'[Nome], entendo! Muita gente prefere isso. 😊\n\nMas pensa comigo:\n\nLoja física:\n❌ Horário limitado\n❌ Fila e deslocamento\n❌ Preço geralmente mais alto\n❌ Estoque pode não ter\n❌ Devolução às vezes complicada\n\nComigo pela Shopee:\n✅ 24h por dia, 7 dias por semana\n✅ Chega em casa sem sair\n✅ Até [X]% mais barato\n✅ Rastreamento em tempo real\n✅ Devolução grátis garantida\n\nExperimenta uma vez! Se não gostar, nunca mais precisa fazer. Mas aposto que vai se surpreender! 😄'},
+
+    {emoji:'👫',label:'"Preciso Consultar Meu Marido/Esposa"',badge:'Desvio de objeção',tip:'Inclua o parceiro na decisão',
+    text:'[Nome], que lindo! Decisão em casal é sempre melhor! 👫\n\nPosso te ajudar com isso:\n\nVou preparar um resuminho completo pra você mostrar pra ele/ela:\n\n📋 O que é o produto\n💰 Por que o preço vale a pena agora\n🔐 Como a Shopee protege a compra\n🔄 Política de devolução\n📦 Prazo de entrega\n\nAssim a conversa fica mais fácil! 😊\n\nQuer que eu prepare esse material pra você agora?'}
+  ],
+
+  // ── 6 GATILHOS ──
+  [
+    {emoji:'🧠',label:'Prova Social Poderosa',badge:'Muito persuasivo',tip:'Use números reais — nunca invente',
+    text:'[Nome], você sabia que [X] pessoas compraram esse produto só essa semana? 🤯\n\nAlgumas histórias reais de clientes:\n\n💬 "[Nome cliente 1]: Chegou antes do prazo, qualidade incrível!"\n💬 "[Nome cliente 2]: Comprei pra presentear e amaram!"\n💬 "[Nome cliente 3]: Segunda compra já, sem arrependimento!"\n\nQuando tanta gente aprova, é difícil dar errado, né? 😄\n\nQuer ver mais avaliações ou já quer garantir o seu? 🛍️'},
+
+    {emoji:'🏅',label:'Autoridade e Especialização',badge:'Credibilidade',tip:'Posicione-se como especialista no nicho',
+    text:'[Nome], posso te dar uma dica de especialista? 🏅\n\nTrabalho com [categoria] há [X] anos e já ajudei [X]+ clientes a encontrar exatamente o que precisavam.\n\nNesse tempo aprendi que [insight valioso sobre o nicho].\n\nPor isso quando vi esse produto, soube que era diferente:\n✅ [Detalhe técnico que você domina]\n✅ [Outro detalhe que mostra conhecimento]\n✅ [Comparação com produto inferior]\n\nPosso te ajudar a escolher o ideal pra você? 😊'},
+
+    {emoji:'🎯',label:'Reciprocidade — Dar Antes de Pedir',badge:'Alta conversão',tip:'Ofereça valor gratuito antes da venda',
+    text:'[Nome], antes de qualquer coisa, quero te dar algo de graça! 🎁\n\n[Dica valiosa sobre o nicho]\n[Outra informação útil]\n[Truque que o cliente não sabe]\n\nEssas dicas não custam nada — só quero mostrar que sei o que faço e que me importo de verdade com quem compra comigo. 😊\n\nAgora, se depois disso você quiser ver o produto que tenho disponível, fico feliz em mostrar! Mas sem pressão — as dicas são suas de qualquer jeito. 💛'},
+
+    {emoji:'😨',label:'Medo de Perder (FOMO)',badge:'Urgência real',tip:'Use apenas quando for verdade',
+    text:'[Nome], não queria te dar essa notícia, mas... 😰\n\nVerifiquei agora: essa promoção encerra em [X] horas.\n\nDepois disso:\n❌ Preço volta pra R$[X] (agora tá R$[Y])\n❌ Cupom de frete grátis expira\n❌ Sem previsão de nova promoção\n\n[X] pessoas estão olhando esse produto agora mesmo.\n\nNão quero que você perca e depois fique com aquela sensação de "devia ter comprado". 😔\n\nPosso te ajudar a finalizar agora? Leva menos de 3 minutos! 🚀'},
+
+    {emoji:'💛',label:'Conexão Emocional — História Real',badge:'Cria vínculo',tip:'Personalize com sua história verdadeira',
+    text:'[Nome], posso te contar uma coisa pessoal? 💛\n\nComecei a trabalhar com a Shopee porque [sua história real — necessidade, sonho, objetivo].\n\nHoje, [X] meses depois, já ajudei [X]+ clientes a economizar e encontrar produtos de qualidade.\n\nO que me motiva não é só a venda — é saber que ajudei alguém a fazer uma boa escolha.\n\nPor isso eu sou tão honesta sobre o que vale a pena e o que não vale.\n\nE esse produto eu recomendo com toda certeza. Posso te contar por quê? 😊'},
+
+    {emoji:'🔐',label:'Comprometimento e Consistência',badge:'Psicologia avançada',tip:'Peça pequenas concordâncias antes da venda',
+    text:'[Nome], posso te fazer uma pergunta rápida? 🤔\n\nVocê concorda que economizar em produtos de qualidade é importante?\n\n[Aguarda resposta]\n\nE concorda que segurança na compra é fundamental?\n\n[Aguarda resposta]\n\nEntão deixa eu te mostrar exatamente um produto que une os dois:\n\n✅ [X]% mais barato que nas lojas\n✅ Proteção total da Shopee\n✅ [X.X] estrelas de avaliação\n\nFaz sentido pra você? 😊'}
+  ]
+];
+
+var cur = 0;
+
+// Build category bar
+(function(){
+  var bar = document.getElementById('catbar');
+  var h = '';
+  for(var i=0;i<CATS.length;i++){
+    h += '<button class="cat'+(i===0?' on-0':'')+'" id="cb'+i+'" onclick="setCat('+i+')"><span class="cat-icon">'+CATS[i].icon+'</span>'+CATS[i].label+'</button>';
+  }
+  bar.innerHTML = h;
+})();
+
+function setCat(i){
+  cur = i;
+  for(var j=0;j<CATS.length;j++){
+    var b = document.getElementById('cb'+j);
+    b.className = 'cat' + (j===i?' on-'+j:'');
+  }
+  render();
+}
+
+function render(){
+  var d = DATA[cur];
+  var cl = cur;
+  document.getElementById('catheader').innerHTML =
+    '<span class="cat-pill pill-'+cl+'">'+PILLABEL[cl]+'</span>'+
+    '<span class="cat-desc">'+PILLDESC[cl]+'</span>';
+  document.getElementById('cnt').textContent = d.length + ' msgs';
+  var h='';
+  for(var i=0;i<d.length;i++){
+    var m=d[i];
+    var txt=m.text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    h+='<div class="mcard">'
+      +'<div class="acc acc-'+cl+'"></div>'
+      +'<div class="mcard-body">'
+        +'<div class="mcard-top">'
+          +'<span class="mcard-emoji">'+m.emoji+'</span>'
+          +'<span class="mcard-label lbl-'+cl+'">'+m.label+'</span>'
+          +'<span class="mcard-badge bdg-'+cl+'">'+m.badge+'</span>'
+        +'</div>'
+        +'<div class="mcard-text">'+txt+'</div>'
+        +'<div class="mcard-footer">'
+          +'<span class="mcard-tip">💡 '+m.tip+'</span>'
+          +'<button class="copy-btn cb-'+cl+'" onclick="cp(this,'+i+','+cur+')">📋 Copiar</button>'
+        +'</div>'
+      +'</div>'
+    +'</div>';
+  }
+  document.getElementById('list').innerHTML = h;
+  window.scrollTo(0,0);
+}
+
+function cp(btn,idx,cat){
+  var text=DATA[cat][idx].text;
+  var cl='cb-'+cat;
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ok(btn,cl);});
+  } else {
+    var ta=document.createElement('textarea');
+    ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();document.execCommand('copy');
+    document.body.removeChild(ta);ok(btn,cl);
+  }
+}
+
+function ok(btn,cl){
+  btn.textContent='✅ Copiado!';
+  btn.className='copy-btn '+cl+' done';
+  var t=document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(function(){
+    btn.textContent='📋 Copiar';
+    btn.className='copy-btn '+cl;
+    t.classList.remove('show');
+  },2200);
+}
+
+render();
+</script>
+</body>
+</html>
